@@ -1,0 +1,115 @@
+
+
+
+
+
+
+
+
+
+
+
+   <div class="container mt-4">
+     <h2>Appointments</h2>
+   
+    
+     <div *ngIf="responseMessage" class="alert alert-success mt-4" role="alert">
+       {{ responseMessage }}
+     </div>
+   
+ 
+     <table class="table table-striped">
+       <thead>
+         <tr>
+           <th>Appointment ID</th>
+           <th>Doctor Availability</th>
+           <th>Status</th>
+           <th>Patient ID</th>
+           <th>Patient Name</th>
+           
+           <th>Doctor ID</th>
+       
+           <th>Doctor Details</th>
+           <th>Time</th>
+           <th>Actions</th>
+         </tr>
+       </thead>
+       <tbody>
+         <tr *ngFor="let appointment of appointmentList">
+           <td>{{ appointment.id }}</td>
+           <td >{{appointment.doctor.availability}}</td>
+           <td>{{appointment.status}}</td>
+           <td>{{ appointment.patient.id }}</td>
+           <td>{{appointment.patient.username}}<br>
+            {{appointment.patient.email}}
+          </td>
+       
+           <td>{{ appointment.doctor.id }}</td>
+           
+           <td>{{appointment.doctor.username}} <br>
+            {{appointment.doctor.email}}</td>
+           <td>{{ appointment.appointmentTime | date: 'short' }}</td>
+           <td>
+             <button class="btn btn-primary" (click)="editAppointment(appointment)">Resedule</button>
+           </td>
+         </tr>
+       </tbody>
+     </table>
+   
+     <div *ngIf="isAdded" class="card mt-4">
+       <div class="card-header">
+         <h4>Edit Appointment</h4>
+       </div>
+       <div class="card-body">
+         <form [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+       
+
+           
+   
+    
+           <div class="form-group">
+             <label for="patientId">Patient ID</label>
+             <input type="number" id="patientId" class="form-control" formControlName="patientId" />
+             <div *ngIf="itemForm.get('patientId')?.invalid && itemForm.get('patientId')?.touched" class="text-danger">
+              <small *ngIf="itemForm.get('patientId')?.hasError('required')">
+               Patient ID is required.
+              </small>
+              <small *ngIf="itemForm.get('patientId')?.hasError('min')">
+                Patient ID should not be negative
+               </small>
+             </div>
+           </div>
+   
+       
+           <div class="form-group">
+            <label for="doctorId">Doctor ID</label>
+            <input type="number" id="doctorId" class="form-control" formControlName="doctorId" />
+            <div *ngIf="itemForm.get('doctorId')?.invalid && itemForm.get('doctorId')?.touched" class="text-danger">
+             <small *ngIf="itemForm.get('doctorId')?.hasError('required')">
+              Doctor ID is required.
+             </small>
+             <small *ngIf="itemForm.get('doctorId')?.hasError('min')">
+              Doctor ID should not be negative
+              </small>
+            </div>
+          </div>
+   
+        
+           <div class="form-group">
+             <label for="time">Appointment Time</label>
+             <input type="datetime-local" id="time" class="form-control" formControlName="time" />
+             <div *ngIf="itemForm.get('time')?.invalid && itemForm.get('time')?.touched" class="text-danger">
+              <small *ngIf="itemForm.get('time')?.hasError('required')">
+               Appointment time is required.
+              </small>
+             </div>
+           </div>
+   
+        
+           <button type="submit" class="btn btn-success">Update Appointment</button>
+           <button type="button" class="btn btn-secondary" (click)="isAdded = false">Cancel</button>
+         </form>
+       </div>
+     </div>
+   </div>
+   

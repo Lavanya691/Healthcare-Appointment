@@ -1,0 +1,270 @@
+<!-- <form [formGroup]="itemForm" (ngSubmit)="onRegister()">
+  <div>
+    <div>
+      <input formControlName="username" placeholder="Username" required>
+      <div *ngIf="itemForm.get('username')?.invalid && itemForm.get('username')?.touched">
+        <small *ngIf="itemForm.get('username')?.errors?.['required']">
+          Username is required.
+        </small>
+      </div>
+    </div>
+
+
+
+    <div>
+      <input formControlName="email" placeholder="Email" />
+      <div *ngIf="itemForm.get('email')?.invalid && itemForm.get('email')?.touched">
+        <small *ngIf="itemForm.get('email')?.errors?.['required']">
+          email is required.
+        </small>
+        <small *ngIf="itemForm.get('email')?.errors?.['email']">
+          Enter valid pattern.
+        </small>
+      </div>
+    </div>
+
+    <div>
+      <input type="password" formControlName="password" placeholder="Password" />
+      <div *ngIf="itemForm.get('password')?.invalid && itemForm.get('password')?.touched">
+        <small *ngIf="itemForm.get('password')?.errors?.['required']">
+          password is required.
+        </small>
+      </div>
+    </div>
+
+    <div>
+      <select formControlName="role">
+        <option value="">Select Role</option>
+        <option value="PATIENT">Patient</option>
+        <option value="DOCTOR">Doctor</option>
+        <option value="RECEPTIONIST">Receptionist</option>
+      </select>
+      <div *ngIf="itemForm.get('role')?.invalid && itemForm.get('role')?.touched">
+        Role is required.
+      </div>
+    </div>
+
+    <div>
+      <div *ngIf="itemForm.get('role')?.value === 'DOCTOR'">
+        <input formControlName="specialty" placeholder="Specialty" />
+        <div *ngIf="itemForm.get('specialty')?.invalid && itemForm.get('specialty')?.touched">
+          Specialty is required for doctors.
+        </div>
+
+      </div>
+
+      <div>
+        <input formControlName="availability" placeholder="Availability" />
+        <div *ngIf="itemForm.get('availability')?.invalid && itemForm.get('availability')?.touched">
+          Availability is required for doctors.
+        </div>
+      </div>
+    </div>
+
+    <button type="submit" [disabled]="itemForm.invalid">Register</button>
+  </div>
+</form>
+
+
+<div *ngIf="showMessage">
+  {{ responseMessage }}
+</div> -->
+
+
+
+
+
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card">
+        <div class="card-header text-center">
+          <h4>Register</h4>
+        </div>
+        <div class="card-body">
+
+          <div *ngIf="responseMessage" class="alert alert-success mt-3">
+            {{ responseMessage }}
+          </div>
+          <div *ngIf="errorMessage" class="alert alert-success mt-3" style="background-color: red;">
+            {{ errorMessage }}
+          </div>
+
+          <form [formGroup]="itemForm" (ngSubmit)="onRegister()">
+
+            <!-- Username Field -->
+            <div class="form-group mb-3">
+              <label for="username">Username</label>
+              <input type="text" id="username" formControlName="username" class="form-control"
+                placeholder="Enter username"
+                [ngClass]="{ 'is-invalid': itemForm.get('username')?.invalid && (itemForm.get('username')?.dirty || itemForm.get('username')?.touched) }" />
+              <div
+                *ngIf="itemForm.get('username')?.invalid && (itemForm.get('username')?.dirty || itemForm.get('username')?.touched)"
+                class="invalid-feedback">
+                Username is required.
+              </div>
+            </div>
+
+            <!-- Email Field -->
+            <div class="form-group mb-3">
+              <label for="email">Email</label>
+              <input type="email" id="email" formControlName="email" class="form-control" placeholder="Enter email"
+                [ngClass]="{ 'is-invalid': itemForm.get('email')?.invalid && (itemForm.get('email')?.dirty || itemForm.get('email')?.touched) }" />
+              <div
+                *ngIf="itemForm.get('email')?.invalid && (itemForm.get('email')?.dirty || itemForm.get('email')?.touched)"
+                class="invalid-feedback">
+                <small *ngIf="itemForm.get('email')?.errors?.['required']">
+                  Email is required.
+                </small>
+                <small *ngIf="itemForm.get('email')?.errors?.['pattern']">
+                  Enter a valid email.
+                </small>
+              </div>
+            </div>
+
+            <!-- Password Field -->
+            <div class="form-group mb-3">
+              <label for="password">Password</label>
+              <input type="password" id="password" formControlName="password" class="form-control"
+                placeholder="Enter password"
+                [ngClass]="{ 'is-invalid': itemForm.get('password')?.invalid && (itemForm.get('password')?.dirty || itemForm.get('password')?.touched) }" />
+              <div
+                *ngIf="itemForm.get('password')?.invalid && (itemForm.get('password')?.dirty || itemForm.get('password')?.touched)"
+                class="invalid-feedback">
+                <small *ngIf="itemForm.get('password')?.errors?.['required']">
+                  Password is required.
+                </small>
+                <small *ngIf="itemForm.get('password')?.errors?.['pattern']">
+                  Password should have minimum of 8 characters
+                </small>
+              </div>
+            </div>
+
+
+
+
+            <!-- <div class="form-group mb-3">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                formControlName="password"
+                class="form-control"
+                placeholder="Enter password"
+                [ngClass]="{ 'is-invalid': itemForm.get('password')?.invalid && (itemForm.get('password')?.dirty || itemForm.get('password')?.touched) }"
+              />
+              <div *ngIf="itemForm.get('password')?.invalid && (itemForm.get('password')?.dirty || itemForm.get('password')?.touched)" class="invalid-feedback">
+                Password is required.
+                <small *ngIf="itemForm.get('password')?.errors?.['pattern']" >
+                  Password should contain minimum of 8 characters
+                </small>
+              </div>
+              
+            </div> -->
+
+
+            <!-- Role Field -->
+            <div class="form-group mb-3">
+              <label for="role">Role</label>
+              <select id="role" formControlName="role" class="form-control" placeholder="Select Role"
+                [ngClass]="{ 'is-invalid': itemForm.get('role')?.invalid && (itemForm.get('role')?.dirty || itemForm.get('role')?.touched) }">
+                <option value="" selected>Select Role</option>
+                <option value="PATIENT">Patient</option>
+                <option value="DOCTOR">Doctor</option>
+                <option value="RECEPTIONIST">Receptionist</option>
+              </select>
+              <div
+                *ngIf="itemForm.get('role')?.invalid && (itemForm.get('role')?.dirty || itemForm.get('role')?.touched)"
+                class="invalid-feedback">
+                Role is required.
+              </div>
+            </div>
+
+            <!-- Specialty Field (Visible only if role is DOCTOR) -->
+            <div *ngIf="itemForm.get('role')?.value === 'DOCTOR'" class="form-group mb-3">
+              <label for="specialty">Specialty</label>
+              <input type="text" id="specialty" formControlName="specialty" class="form-control"
+                placeholder="Enter specialty"
+                [ngClass]="{ 'is-invalid': itemForm.get('specialty')?.invalid && (itemForm.get('specialty')?.dirty || itemForm.get('specialty')?.touched) }" />
+              <div
+                *ngIf="itemForm.get('specialty')?.invalid && (itemForm.get('specialty')?.dirty || itemForm.get('specialty')?.touched)"
+                class="invalid-feedback">
+                Specialty is required for doctors.
+              </div>
+
+              <div class="form-group mb-3">
+                <label for="availability" >Availability</label>
+                <select id="availability" formControlName="availability" class="form-control"
+                  [ngClass]="{ 'is-invalid': itemForm.get('availability')?.invalid && (itemForm.get('availability')?.dirty || itemForm.get('availability')?.touched) }">
+                  <option value="" selected>Select availability</option>
+                  <option value="yes">Yes</option>
+                  <option value="no">No</option>
+                </select>
+                <div
+                  *ngIf="itemForm.get('availability')?.invalid && (itemForm.get('availability')?.dirty || itemForm.get('availability')?.touched)"
+                  class="invalid-feedback">
+                  Availability is required for doctors.
+                </div>
+              </div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+              <!-- <div class="form-group mb-3">
+                <label for="availability">Availability</label>
+                <input
+                  type="text"
+                  id="availability"
+                  formControlName="availability"
+                  class="form-control"
+                  placeholder="Enter availability"
+                  [ngClass]="{ 'is-invalid': itemForm.get('availability')?.invalid && (itemForm.get('availability')?.dirty || itemForm.get('availability')?.touched) }"
+                />
+                <div *ngIf="itemForm.get('availability')?.invalid && (itemForm.get('availability')?.dirty || itemForm.get('availability')?.touched)" class="invalid-feedback">
+                  Availability is required for doctors.
+                </div>
+              </div> -->
+            </div>
+
+            <!-- Availability Field -->
+            <!-- <div class="form-group mb-3">
+              <label for="availability">Availability</label>
+              <input
+                type="text"
+                id="availability"
+                formControlName="availability"
+                class="form-control"
+                placeholder="Enter availability"
+                [ngClass]="{ 'is-invalid': itemForm.get('availability')?.invalid && (itemForm.get('availability')?.dirty || itemForm.get('availability')?.touched) }"
+              />
+              <div *ngIf="itemForm.get('availability')?.invalid && (itemForm.get('availability')?.dirty || itemForm.get('availability')?.touched)" class="invalid-feedback">
+                Availability is required for doctors.
+              </div>
+            </div> -->
+
+            <!-- Submit Button -->
+            <!-- <button type="submit" class="btn btn-primary btn-block" [disabled]="itemForm.invalid">Register</button> -->
+            <button type="submit" class="btn btn-primary btn-block">Register</button>
+          </form>
+
+          <!-- Success Message -->
+          <!-- <div *ngIf="responseMessage" class="alert alert-success mt-3">
+            {{ responseMessage }}
+          </div>
+          <div *ngIf="errorMessage" class="alert alert-success mt-3" style="background-color: red;">
+            {{ errorMessage }}
+          </div> -->
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

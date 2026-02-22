@@ -1,0 +1,267 @@
+ 
+
+
+
+
+
+<div *ngIf="responseMessage" class="alert alert-info">
+    {{ responseMessage }}
+</div>
+
+<h2>Available Doctors</h2>
+<table class="table table-striped table-bordered">
+    <thead class="thead-dark">
+        <tr>
+            <th>DoctorId</th>
+            <th>DoctorName</th>
+            <th>Specialty</th>
+            <th>Availability</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr *ngFor="let d of doctorList">
+            <td>{{ d.id }}</td>
+            <td>{{ d.username }}</td>
+            <td>{{ d.specialty }}</td>
+            <td>{{ d.availability }}</td>
+            <td><button class="btn btn-primary" (click)="addAppointment(d)" [disabled]="d.availability.toLowerCase() === 'no'">Book Appointment</button></td>
+        </tr>
+    </tbody>
+</table>
+
+<div *ngIf="isAdded" class="mt-4">
+    <form [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+        <div class="form-group">
+            <label for="time">Select Time:</label>
+            <input type="datetime-local" formControlName="time" class="form-control">
+            <div *ngIf="itemForm.get('time')?.invalid && itemForm.get('time')?.touched" class="text-danger">
+                <small *ngIf="itemForm.get('time')?.hasError('required')">
+                    Time is required.
+                </small>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-success">Schedule Appointment</button>
+        <button type="button" class="btn btn-danger" (click)="cancelAppointment()">Cancel</button>
+    </form>
+</div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+ <!-- <div *ngIf="responseMessage" class="alert alert-info">
+    {{ responseMessage }}
+ </div>
+ 
+ <h2>Available Doctors</h2>
+ <table class="table table-striped table-bordered">
+    <thead class="thead-dark">
+      <tr>
+        <th>DoctorId</th>
+        <th>DoctorName</th>
+        <th>Specialty</th>
+        <th>Availability</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let d of doctorList">
+        <td>{{d.id}}</td>
+        <td>{{d.username}}</td>
+        <td>{{d.specialty}}</td>
+        <td>{{d.availability}}</td>
+        <td><button class="btn btn-primary" (click)="addAppointment(d)">Book Appointment</button></td>
+      </tr>
+    </tbody>
+ </table>
+ 
+ <div *ngIf="isAdded" class="mt-4">
+    <form [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+      <div class="form-group">
+        <label for="time">Select Time:</label>
+        <input type="datetime-local" formControlName="time" class="form-control">
+        <div *ngIf="itemForm.get('time')?.invalid && itemForm.get('time')?.touched" class="text-danger">
+          <small *ngIf="itemForm.get('time')?.hasError('required')">
+            Time is required.
+          </small>
+      </div>
+      <button type="submit" class="btn btn-success">Schedule Appointment</button>
+      <button type="button" class="btn btn-danger" (click)="cancelAppointment()">Cancel</button> -->
+
+
+
+
+
+
+    <!-- </form> -->
+ <!-- </div> -->
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+<!--  
+ 
+ 
+
+ <div class="container mt-5">
+   <div class="row justify-content-center">
+     <div class="col-md-6">
+       <div class="card">
+         <div class="card-header text-center">
+           <h4>Schedule Appointment</h4>
+         </div>
+         <div class="card-body">
+ 
+           
+           <div *ngIf="responseMessage" class="alert alert-success">
+             {{ responseMessage }}
+           </div>
+ 
+           <form [formGroup]="itemForm" (ngSubmit)="onSubmit()">
+             
+             <div class="form-group mb-3">
+               <label for="doctor">Select Doctor:</label>
+               <select formControlName="doctorId" class="form-control">
+                 <option *ngFor="let doctor of doctorList" [value]="doctor.id">{{ doctor.name }}</option>
+               </select>
+             </div>
+ 
+          
+             <div class="form-group mb-3">
+               <label for="date">Select Date:</label>
+               <input type="date" formControlName="date" class="form-control">
+             </div>
+ 
+          
+             <div class="form-group mb-3">
+               <label for="time">Select Time:</label>
+               <input type="time" formControlName="time" class="form-control">
+             </div>
+ 
+            
+             <button type="submit" class="btn btn-primary btn-block" [disabled]="itemForm.invalid">Schedule Appointment</button>
+           </form>
+         </div>
+       </div>
+ 
+      
+       <div class="card mt-4">
+         <div class="card-header text-center">
+           <h4>Manage Appointments</h4>
+         </div>
+         <div class="card-body">
+           <table class="table table-bordered">
+             <thead>
+               <tr>
+                 <th>Doctor</th>
+                 <th>Date</th>
+                 <th>Time</th>
+                 <th>Actions</th>
+               </tr>
+             </thead>
+             <tbody>
+               <tr *ngFor="let appointment of doctorList">
+                 <td>{{ appointment.doctor.name }}</td>
+                 <td>{{ appointment.date | date: 'yyyy-MM-dd' }}</td>
+                 <td>{{ appointment.time | date: 'HH:mm' }}</td>
+                 <td>
+                   <button class="btn btn-primary btn-sm" (click)="addAppointment(appointment)">Edit</button>
+                 </td>
+               </tr>
+             </tbody>
+           </table>
+         </div>
+       </div>
+     </div>
+   </div>
+ </div> -->

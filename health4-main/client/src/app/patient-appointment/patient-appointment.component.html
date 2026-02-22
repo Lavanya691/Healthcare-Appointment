@@ -1,0 +1,43 @@
+
+<div *ngIf="patientUsername && patientUserId">
+    <p>Hii, <b>{{patientUsername}}</b></p>
+    <p><b>Your Id is : {{patientUserId}}</b></p>
+    <p>You can book your Appointment using this Id.</p>
+</div>
+
+
+
+
+<div class="card mt-4">
+    <div class="card-header">
+        <h4> My Appointments</h4>
+    </div>
+    <div class="card-body">
+        <table class="table table-boarderd">
+            <thead>
+                <th>Appointment Id</th>
+                <th>Appointment Time</th>
+                <th>Status</th>
+                <th>Doctor</th>
+               
+                <th>Patient</th>
+               
+            </thead>
+            <tbody *ngFor="let val of appointmentList">
+                <tr >
+                    <td>{{val.id}}</td>
+                    <td>{{val.appointmentTime | date:'short':'UTC'}}</td>
+                    <td>{{val.status}}</td>
+                    <td><strong>{{val.doctor.username}}</strong><br>
+                        <small>{{val.doctor.email}}</small>
+                    </td>
+            
+                    <td><strong>{{val.patient.username}}</strong><br>
+                        <small>{{val.patient.email}}</small>
+                    </td>
+                  
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
